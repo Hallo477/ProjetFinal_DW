@@ -1,0 +1,520 @@
+/* ==========================================================================
+   Portfolio Richard Kalonji — style.css
+   Palette et typographie volontairement sobres (démarche d'écoconception).
+   ========================================================================== */
+
+/* --- 1. Variables globales ------------------------------------------------ */
+:root {
+  --color-bg: #F4F5F3;
+  --color-surface: #FFFFFF;
+  --color-ink: #12160F;
+  --color-muted: #52584F;
+  --color-accent: #2F6F5E;
+  --color-accent-soft: #DCE8E3;
+  --color-line: #D8DBD6;
+
+  --font-display: "Sora", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+
+  --radius: 6px;
+  --max-width: 1120px;
+  --section-padding: 6rem;
+}
+
+/* --- 2. Reset de base ------------------------------------------------------ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  margin: 0 0 1rem 0;
+  color: var(--color-ink);
+}
+
+h1 { font-size: clamp(2rem, 4vw + 1rem, 3.4rem); font-weight: 700; }
+h2 { font-size: clamp(1.6rem, 2vw + 1rem, 2.2rem); font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+
+p { margin: 0 0 1rem 0; }
+
+/* --- 3. Accessibilité : lien d'évitement + focus visible ------------------- */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--color-ink);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- 4. En-tête et navigation ---------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(244, 245, 243, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.nav-principale ul {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  font-weight: 500;
+  padding: 0.25rem 0.1rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.actif {
+  border-color: var(--color-accent);
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.menu-toggle__bar {
+  display: block;
+  width: 20px;
+  height: 2px;
+  margin: 0 auto;
+  background-color: var(--color-ink);
+}
+
+/* --- 5. Structure des sections ---------------------------------------------- */
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--section-padding) 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.site-footer .section,
+.site-footer {
+  border-bottom: none;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.75rem;
+}
+
+/* --- 6. Hero ----------------------------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: center;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.hero-lead {
+  color: var(--color-muted);
+  max-width: 46ch;
+  font-size: 1.05rem;
+}
+
+.hero-graphic {
+  color: var(--color-accent);
+  justify-self: center;
+}
+
+.network-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+}
+
+.network-lines {
+  opacity: 0.35;
+}
+
+.network-nodes {
+  opacity: 0.9;
+}
+
+/* --- 7. Boutons -------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: #244F42;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-line);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-small {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+/* --- 8. À propos -------------------------------------------------------------- */
+.apropos-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.apropos-photo img {
+  border-radius: var(--radius);
+  border: 1px solid var(--color-line);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.apropos-texte p {
+  color: var(--color-muted);
+  max-width: 62ch;
+}
+
+/* --- 9. Compétences ------------------------------------------------------------ */
+.competences-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem 3rem;
+}
+
+.competence-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.competence-valeur {
+  color: var(--color-muted);
+}
+
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--color-accent-soft);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--color-accent);
+  border-radius: 999px;
+}
+
+/* --- 10. Projets ----------------------------------------------------------------- */
+.projets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.carte-projet {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  transition: border-color 0.15s ease;
+}
+
+.carte-projet:hover,
+.carte-projet:focus-within {
+  border-color: var(--color-accent);
+}
+
+.carte-projet p {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* --- 11. Contact ------------------------------------------------------------------ */
+.contact-lead {
+  color: var(--color-muted);
+  max-width: 50ch;
+}
+
+.contact-form {
+  max-width: 640px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-field {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field label {
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.form-field input,
+.form-field textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  resize: vertical;
+}
+
+.form-field input:invalid[data-touched="true"],
+.form-field.champ-erreur input,
+.form-field.champ-erreur textarea {
+  border-color: #B3452F;
+}
+
+.form-erreur {
+  min-height: 1.2em;
+  color: #B3452F;
+  font-size: 0.85rem;
+  margin: 0.4rem 0 0 0;
+}
+
+.form-confirmation {
+  margin-top: 1.25rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  min-height: 1.2em;
+}
+
+/* --- 12. Pied de page --------------------------------------------------------------- */
+.site-footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* --- 13. Media queries — tablette (768–1024) ----------------------------------------- */
+@media (max-width: 1024px) {
+  :root {
+    --section-padding: 4.5rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 3rem;
+  }
+
+  .hero-graphic {
+    order: -1;
+  }
+
+  .network-svg {
+    max-width: 260px;
+  }
+
+  .projets-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- 14. Media queries — mobile (jusqu'à 640) ----------------------------------------- */
+@media (max-width: 640px) {
+  :root {
+    --section-padding: 3rem;
+  }
+
+  .header-inner {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-principale {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease;
+  }
+
+  .nav-principale.ouvert {
+    max-height: 320px;
+  }
+
+  .nav-principale ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1.5rem 1rem;
+  }
+
+  .nav-principale li {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .nav-principale li:last-child {
+    border-bottom: none;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 0.85rem 0;
+  }
+
+  .apropos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .apropos-photo {
+    width: 160px;
+  }
+
+  .competences-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* --- 15. Réduction de mouvement --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
